@@ -1,30 +1,29 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { Toaster } from "react-hot-toast";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
 import PagePlaceholder from "./pages/PagePlaceholder";
+import LoginPage from "./pages/auth/LoginPage";
+import RegisterPage from "./pages/auth/RegisterPage";
+import VerifyOtpPage from "./pages/auth/VerifyOtpPage";
+import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
 
-function AuthPlaceholder({ title, subtitle }) {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-cream p-6 dark:bg-dark-navy">
-      <div className="w-full max-w-md rounded-3xl border border-dark-navy/5 bg-white p-8 shadow-lg dark:border-white/10 dark:bg-deep-blue/40">
-        <h1 className="text-2xl font-bold text-dark-navy dark:text-white">
-          {title}
-        </h1>
-        <p className="mt-2 text-sm text-deep-blue/75 dark:text-cream/75">
-          {subtitle}
-        </p>
-        <p className="mt-6 text-xs text-dark-navy/60 dark:text-white/60">
-          Auth placeholder ready to connect to <code className="rounded bg-cream/60 px-1.5 py-0.5 text-deep-blue dark:bg-dark-navy/60 dark:text-cream">authService</code>.
-        </p>
-      </div>
-    </div>
-  );
+function PublicOnlyRoute() {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return null;
+  return isAuthenticated ? <Navigate to="/" replace /> : <Outlet />;
 }
 
 export default function App() {
@@ -35,24 +34,16 @@ export default function App() {
           <BrowserRouter>
             <Routes>
               {/* Public auth routes */}
-              <Route
-                path="/login"
-                element={
-                  <AuthPlaceholder
-                    title="Sign in to FlowFinance"
-                    subtitle="Welcome back! Sign in with email or Google to continue."
-                  />
-                }
-              />
-              <Route
-                path="/register"
-                element={
-                  <AuthPlaceholder
-                    title="Create your account"
-                    subtitle="Track smarter with ExpenseFlow."
-                  />
-                }
-              />
+              <Route element={<PublicOnlyRoute />}>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/verify-email" element={<VerifyOtpPage />} />
+                <Route
+                  path="/forgot-password"
+                  element={<ForgotPasswordPage />}
+                />
+                <Route path="/reset-password" element={<ResetPasswordPage />} />
+              </Route>
 
               {/* Protected app shell */}
               <Route element={<ProtectedRoute />}>

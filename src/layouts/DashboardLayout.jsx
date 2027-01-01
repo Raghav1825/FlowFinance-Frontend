@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import ffMainLogo from "../assets/ff_main.png";
 
 const NAV_ITEMS = [
   { to: "/", label: "Dashboard", icon: LayoutGrid, end: true },
@@ -71,12 +72,14 @@ export default function DashboardLayout() {
           {/* Brand Header */}
           <div className="flex items-center justify-between px-2">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-blue text-white shadow-md shadow-primary-blue/30">
-                <Wallet className="h-5 w-5" />
-              </div>
+              <img
+                src={ffMainLogo}
+                alt="FlowFinance logo"
+                className="h-14 w-14 shrink-0 object-contain"
+              />
               <div>
                 <p className="text-base font-bold leading-tight text-dark-navy dark:text-white">
-                  ExpenseFlow
+                  FlowFinance
                 </p>
                 <p className="text-xs text-deep-blue/70 dark:text-cream/65">
                   Track smarter
@@ -155,7 +158,7 @@ export default function DashboardLayout() {
             <Menu className="h-5 w-5" />
           </button>
           <span className="text-sm font-bold text-dark-navy dark:text-white">
-            ExpenseFlow
+            FlowFinance
           </span>
           <div className="w-9" />
         </header>
