@@ -1,122 +1,153 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { Toaster } from "react-hot-toast";
+import { AuthProvider } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./layouts/DashboardLayout";
+import PagePlaceholder from "./pages/PagePlaceholder";
 
-function App() {
-  const [count, setCount] = useState(0)
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
 
+function AuthPlaceholder({ title, subtitle }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div className="flex min-h-screen items-center justify-center bg-cream p-6 dark:bg-dark-navy">
+      <div className="w-full max-w-md rounded-3xl border border-dark-navy/5 bg-white p-8 shadow-lg dark:border-white/10 dark:bg-deep-blue/40">
+        <h1 className="text-2xl font-bold text-dark-navy dark:text-white">
+          {title}
+        </h1>
+        <p className="mt-2 text-sm text-deep-blue/75 dark:text-cream/75">
+          {subtitle}
+        </p>
+        <p className="mt-6 text-xs text-dark-navy/60 dark:text-white/60">
+          Auth placeholder ready to connect to <code className="rounded bg-cream/60 px-1.5 py-0.5 text-deep-blue dark:bg-dark-navy/60 dark:text-cream">authService</code>.
+        </p>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+      <AuthProvider>
+        <ThemeProvider>
+          <BrowserRouter>
+            <Routes>
+              {/* Public auth routes */}
+              <Route
+                path="/login"
+                element={
+                  <AuthPlaceholder
+                    title="Sign in to FlowFinance"
+                    subtitle="Welcome back! Sign in with email or Google to continue."
+                  />
+                }
+              />
+              <Route
+                path="/register"
+                element={
+                  <AuthPlaceholder
+                    title="Create your account"
+                    subtitle="Track smarter with ExpenseFlow."
+                  />
+                }
+              />
+
+              {/* Protected app shell */}
+              <Route element={<ProtectedRoute />}>
+                <Route element={<DashboardLayout />}>
+                  <Route
+                    index
+                    element={
+                      <PagePlaceholder
+                        title="Dashboard"
+                        description="Welcome back! Here's your financial overview."
+                        endpointHint="transactionService.getDashboardStats()"
+                      />
+                    }
+                  />
+                  <Route
+                    path="analytics"
+                    element={
+                      <PagePlaceholder
+                        title="Analytics"
+                        description="Spending trends, category insights, and AI recommendations."
+                        endpointHint="budgetService / insightService"
+                      />
+                    }
+                  />
+                  <Route
+                    path="transactions"
+                    element={
+                      <PagePlaceholder
+                        title="Transactions"
+                        description="View, filter, and manage all your income, expenses, and transfers."
+                        endpointHint="transactionService / accountService / categoryService"
+                      />
+                    }
+                  />
+                  <Route
+                    path="goals"
+                    element={
+                      <PagePlaceholder
+                        title="Goals"
+                        description="Set savings targets and track your contributions."
+                        endpointHint="goalService"
+                      />
+                    }
+                  />
+                  <Route
+                    path="shared-expenses"
+                    element={
+                      <PagePlaceholder
+                        title="Shared Expenses"
+                        description="Split bills, track balances, and settle up easily."
+                        endpointHint="tripService"
+                      />
+                    }
+                  />
+                  <Route
+                    path="trips"
+                    element={
+                      <PagePlaceholder
+                        title="Trips & Events"
+                        description="Manage group trips, budgets, and shared transactions."
+                        endpointHint="tripService"
+                      />
+                    }
+                  />
+                  <Route
+                    path="settings"
+                    element={
+                      <PagePlaceholder
+                        title="Settings"
+                        description="Manage your profile, preferences, accounts, and notifications."
+                        endpointHint="userService / accountService"
+                      />
+                    }
+                  />
+                </Route>
+              </Route>
+
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 3500,
+              style: {
+                borderRadius: "14px",
+                background: "#0C0950",
+                color: "#FFFFFF",
+              },
+            }}
+          />
+        </ThemeProvider>
+      </AuthProvider>
+    </GoogleOAuthProvider>
+  );
+}
