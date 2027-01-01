@@ -14,6 +14,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
 import AccountsOverviewCard from "./components/accounts/AccountsOverviewCard";
 import DashboardPage from "./pages/DashboardPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
+import TransactionsPage from "./pages/TransactionsPage";
 import PagePlaceholder from "./pages/PagePlaceholder";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
@@ -53,26 +55,8 @@ export default function App() {
               <Route element={<ProtectedRoute />}>
                 <Route element={<DashboardLayout />}>
                   <Route index element={<DashboardPage />} />
-                  <Route
-                    path="analytics"
-                    element={
-                      <PagePlaceholder
-                        title="Analytics"
-                        description="Spending trends, category insights, and AI recommendations."
-                        endpointHint="budgetService / insightService"
-                      />
-                    }
-                  />
-                  <Route
-                    path="transactions"
-                    element={
-                      <PagePlaceholder
-                        title="Transactions"
-                        description="View, filter, and manage all your income, expenses, and transfers."
-                        endpointHint="transactionService / accountService / categoryService"
-                      />
-                    }
-                  />
+                  <Route path="analytics" element={<AnalyticsPage />} />
+                  <Route path="transactions" element={<TransactionsPage />} />
                   <Route
                     path="goals"
                     element={
