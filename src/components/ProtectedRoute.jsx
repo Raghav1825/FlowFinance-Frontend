@@ -11,7 +11,7 @@ export default function ProtectedRoute() {
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary-blue/25 border-t-primary-blue" />
           <p className="text-sm font-medium text-deep-blue dark:text-cream/80">
-            Loading ExpenseFlow...
+            Loading FlowFinance...
           </p>
         </div>
       </div>

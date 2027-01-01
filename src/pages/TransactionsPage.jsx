@@ -164,7 +164,7 @@ export default function TransactionsPage() {
     });
   }, [transactions, accountFilter]);
 
-  // Group transactions by date string for the ExpenseFlow day-header layout
+  // Group transactions by date string for the FlowFinance day-header layout
   const groupedTransactions = useMemo(() => {
     const groups = new Map();
     visibleTransactions.forEach((tx) => {

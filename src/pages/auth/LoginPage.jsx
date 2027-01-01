@@ -6,7 +6,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import AuthLayout from "../../components/auth/AuthLayout";
 import { useAuth } from "../../context/AuthContext";
 
-const REMEMBER_EMAIL_KEY = "expenseflow-remember-email";
+const REMEMBER_EMAIL_KEY = "flowfinance-remember-email";
 
 export default function LoginPage() {
   const { login } = useAuth();

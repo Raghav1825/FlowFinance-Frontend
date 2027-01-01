@@ -9,7 +9,7 @@ import {
 import { useAuth } from "./AuthContext";
 import userService from "../services/userService";
 
-const STORAGE_KEY = "expenseflow-theme";
+const STORAGE_KEY = "flowfinance-theme";
 const ThemeContext = createContext(null);
 
 function getInitialTheme() {
