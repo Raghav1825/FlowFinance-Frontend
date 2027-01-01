@@ -13,6 +13,7 @@ import { DataRefreshProvider } from "./context/DataRefreshContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
 import AccountsOverviewCard from "./components/accounts/AccountsOverviewCard";
+import DashboardPage from "./pages/DashboardPage";
 import PagePlaceholder from "./pages/PagePlaceholder";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
@@ -51,22 +52,7 @@ export default function App() {
               {/* Protected app shell */}
               <Route element={<ProtectedRoute />}>
                 <Route element={<DashboardLayout />}>
-                  <Route
-                    index
-                    element={
-                      <div className="space-y-6">
-                        <div>
-                          <h1 className="text-3xl font-bold tracking-tight text-dark-navy dark:text-white">
-                            Dashboard
-                          </h1>
-                          <p className="mt-1 text-sm text-deep-blue/75 dark:text-cream/70">
-                            Welcome back! Here&apos;s your financial overview.
-                          </p>
-                        </div>
-                        <AccountsOverviewCard />
-                      </div>
-                    }
-                  />
+                  <Route index element={<DashboardPage />} />
                   <Route
                     path="analytics"
                     element={
