@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import toast from "react-hot-toast";
 import {
   LayoutGrid,
   TrendingUp,
@@ -16,6 +15,9 @@ import {
   X,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { useDataRefresh } from "../context/DataRefreshContext";
+import AddTransactionModal from "../components/modals/AddTransactionModal";
+import AccountManagerModal from "../components/modals/AccountManagerModal";
 import ffMainLogo from "../assets/ff_main.png";
 
 const NAV_ITEMS = [
@@ -38,12 +40,17 @@ function navLinkClasses({ isActive }) {
 
 export default function DashboardLayout() {
   const { isDark, toggleTheme } = useTheme();
+  const {
+    isAddTransactionOpen,
+    openAddTransaction,
+    closeAddTransaction,
+    isAccountManagerOpen,
+    closeAccountManager,
+  } = useDataRefresh();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleQuickAdd = () => {
-    toast("Quick-add transaction modal will open here.", {
-      icon: "➕",
-    });
+    openAddTransaction();
   };
 
   const closeMobileSidebar = () => setSidebarOpen(false);
@@ -63,34 +70,30 @@ export default function DashboardLayout() {
       {/* Left Sidebar */}
       <aside
         className={[
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col justify-between border-r border-dark-navy/5 bg-white px-4 py-6 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col justify-between border-r border-dark-navy/5 bg-white px-4 pt-2 pb-6 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
           "dark:border-white/10 dark:bg-dark-navy",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         ].join(" ")}
       >
-        <div className="space-y-8">
+        <div className="space-y-6">
           {/* Brand Header */}
-          <div className="flex items-center justify-between px-2">
-            <div className="flex items-center gap-3">
-              <img
-                src={ffMainLogo}
-                alt="FlowFinance logo"
-                className="h-14 w-14 shrink-0 object-contain"
-              />
-              <div>
-                <p className="text-base font-bold leading-tight text-dark-navy dark:text-white">
-                  FlowFinance
-                </p>
-                <p className="text-xs text-deep-blue/70 dark:text-cream/65">
-                  Track smarter
-                </p>
-              </div>
-            </div>
+          <div className="relative flex flex-col items-center px-2 text-center">
+            <img
+              src={ffMainLogo}
+              alt="FlowFinance logo"
+              className="-my-3 h-32 w-auto object-contain"
+            />
+            <p className="text-base font-bold leading-tight text-dark-navy dark:text-white">
+              FlowFinance
+            </p>
+            <p className="text-xs text-deep-blue/70 dark:text-cream/65">
+              Track smarter
+            </p>
 
             <button
               type="button"
               onClick={closeMobileSidebar}
-              className="rounded-lg p-1.5 text-dark-navy/70 hover:bg-cream/60 lg:hidden dark:text-white/70 dark:hover:bg-deep-blue/60"
+              className="absolute top-0 right-0 rounded-lg p-1.5 text-dark-navy/70 hover:bg-cream/60 lg:hidden dark:text-white/70 dark:hover:bg-deep-blue/60"
               aria-label="Close sidebar"
             >
               <X className="h-5 w-5" />
@@ -177,6 +180,16 @@ export default function DashboardLayout() {
       >
         <Plus className="h-7 w-7" strokeWidth={2.5} />
       </button>
+
+      {/* Global Modals */}
+      <AddTransactionModal
+        isOpen={isAddTransactionOpen}
+        onClose={closeAddTransaction}
+      />
+      <AccountManagerModal
+        isOpen={isAccountManagerOpen}
+        onClose={closeAccountManager}
+      />
     </div>
   );
 }

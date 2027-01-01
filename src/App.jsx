@@ -9,8 +9,10 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
+import { DataRefreshProvider } from "./context/DataRefreshContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
+import AccountsOverviewCard from "./components/accounts/AccountsOverviewCard";
 import PagePlaceholder from "./pages/PagePlaceholder";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
@@ -31,6 +33,7 @@ export default function App() {
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <AuthProvider>
         <ThemeProvider>
+          <DataRefreshProvider>
           <BrowserRouter>
             <Routes>
               {/* Public auth routes */}
@@ -51,11 +54,17 @@ export default function App() {
                   <Route
                     index
                     element={
-                      <PagePlaceholder
-                        title="Dashboard"
-                        description="Welcome back! Here's your financial overview."
-                        endpointHint="transactionService.getDashboardStats()"
-                      />
+                      <div className="space-y-6">
+                        <div>
+                          <h1 className="text-3xl font-bold tracking-tight text-dark-navy dark:text-white">
+                            Dashboard
+                          </h1>
+                          <p className="mt-1 text-sm text-deep-blue/75 dark:text-cream/70">
+                            Welcome back! Here&apos;s your financial overview.
+                          </p>
+                        </div>
+                        <AccountsOverviewCard />
+                      </div>
                     }
                   />
                   <Route
@@ -111,11 +120,18 @@ export default function App() {
                   <Route
                     path="settings"
                     element={
-                      <PagePlaceholder
-                        title="Settings"
-                        description="Manage your profile, preferences, accounts, and notifications."
-                        endpointHint="userService / accountService"
-                      />
+                      <div className="space-y-6">
+                        <div>
+                          <h1 className="text-3xl font-bold tracking-tight text-dark-navy dark:text-white">
+                            Settings
+                          </h1>
+                          <p className="mt-1 text-sm text-deep-blue/75 dark:text-cream/70">
+                            Manage your profile, preferences, accounts, and
+                            notifications.
+                          </p>
+                        </div>
+                        <AccountsOverviewCard title="Your Accounts" />
+                      </div>
                     }
                   />
                 </Route>
@@ -125,6 +141,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>
+          </DataRefreshProvider>
 
           <Toaster
             position="top-right"
